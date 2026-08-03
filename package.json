@@ -1,0 +1,16 @@
+{
+  "name": "groq-3step-chatbot",
+  "version": "1.0.0",
+  "description": "A 3-step (name, time, age) AI chatbot using a Groq LLM for natural-language extraction and a deterministic state machine for flow control.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "groq-sdk": "^1.5.0"
+  }
+}
