@@ -49,10 +49,12 @@ function refreshView(state) {
 // Core flow. Consumes extracted fields and advances as far as possible in one turn,
 // which is what handles multi-field messages ("My name is John and I need 3 minutes").
 function advance(state, extracted, rawMessage) {
+  let cameFromName = false;
   if (state.step === 'ASK_NAME') {
     if (isValidName(extracted.name)) {
       state.name = extracted.name.trim();
       state.step = 'ASK_TIME';
+      cameFromName = true;
     } else {
       return { state, reply: "I didn't catch a valid name. Could you tell me your name?" };
     }
@@ -72,10 +74,15 @@ function advance(state, extracted, rawMessage) {
         reply: `Got it, ${state.name}. I'll ask you the final question in ${formatDuration(state.durationSeconds)}. Please hold on.`,
       };
     }
-    const prefix = state.name ? `Thanks, ${state.name}! ` : '';
+    if (cameFromName) {
+      return {
+        state,
+        reply: `Nice to meet you, ${state.name}! How much time do you need? For example: "3 minutes", "5 min", or "1 hour".`,
+      };
+    }
     return {
       state,
-      reply: `${prefix}How much time do you need? For example: "3 minutes", "5 min", or "1 hour".`,
+      reply: `That is not a valid time duration. Please give a specific time such as "3 minutes", "5 min", or "1 hour".`,
     };
   }
 
@@ -102,7 +109,7 @@ function advance(state, extracted, rawMessage) {
     }
     return {
       state,
-      reply: `What is your age? Please enter a valid whole number between ${config.minAge} and ${config.maxAge}.`,
+      reply: `That is not a valid age. Please enter your age as a whole number between ${config.minAge} and ${config.maxAge}.`,
     };
   }
 
